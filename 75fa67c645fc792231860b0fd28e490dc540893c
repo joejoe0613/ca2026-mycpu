@@ -1,0 +1,37 @@
+{
+ "schema": 2,
+ "student": "Q36141066",
+ "email": "a0988854412@gmail.com",
+ "head": "75fa67c645fc792231860b0fd28e490dc540893c",
+ "base": "be8b437d6bb72cfe42d6e467f6a0fb83e611e90b",
+ "upstream": "cac8a96ce4a35c8754f85b6d3858fe428bfb78c3",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/CPU.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/DataBus.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/Execute.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionDecode.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionFetch.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/WriteBack.scala"
+ ],
+ "change_sha256": "125cb82d92e2aec2538b4a20eb5f5df111daf6e0611275a1288ad67c6030c618",
+ "questions": [
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+   "line": 110,
+   "exercise": "1.6",
+   "quote": "    2.U -> \"hffffffff\".U(32.W)",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "Word Access must preserve the complete 32-bit data so that the Retire Record can accurately record the actual content accessed."
+  },
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/CPU.scala",
+   "line": 157,
+   "exercise": "1.9",
+   "quote": "    .elsewhen(d.ebreak) {stage_cause(1) := HaltCause.Ebreak}",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "Input: An EBREAK instruction encoded as 0x00100073\nResult: The decode stage produces HaltCause.Ebreak\nTest: HaltSpec checks that a EBREAK instruction halts the core with the correct cause\nFailure: An incorrect implementation produces a missing or mismatched halt cause compared with the expected result"
+  }
+ ],
+ "answered_at": "2026-11-28T14:58:00+0800"
+}
