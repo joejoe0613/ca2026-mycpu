@@ -1,0 +1,33 @@
+{
+ "schema": 2,
+ "student": "Q36141066",
+ "email": "a0988854412@gmail.com",
+ "head": "d1a19f4adbe8d710ec22d68f783a2e5da8bdfa71",
+ "base": "8289a7e6de3eeb5ab2c594b0d99fdc7a654b1d80",
+ "upstream": "cac8a96ce4a35c8754f85b6d3858fe428bfb78c3",
+ "files": [
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/CPU.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/Clint.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/CsrFile.scala"
+ ],
+ "change_sha256": "d69ea5cc03d679b1d7510104c3a45db006094b47494263febf1044ce6c70fbe7",
+ "questions": [
+  {
+   "file": "3-csr-trap/src/main/scala/mycpu/csrtrap/CsrFile.scala",
+   "line": 416,
+   "exercise": "3.4",
+   "quote": "    mtvec_mode === 1.U,",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "For mtvec = 0x80000101, irq_cause = 7, and io.trap.interrupt = true, mtvec_mode === 1.U evaluates to true, selecting vector_pc = 0x8000011C instead of base_pc = 0x80000100.\n\nIf the condition is incorrect, TrapSpec's vectored interrupt test should fail because the CPU jumps to the wrong trap handler address."
+  },
+  {
+   "file": "3-csr-trap/src/main/scala/mycpu/csrtrap/Clint.scala",
+   "line": 103,
+   "exercise": "3.6",
+   "quote": "  val mtime_after_write = WireDefault(mtime)",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "WireDefault(mtime) sets the default timer value to the current mtime when no write occurs. It is a combinational wire whose value matters in the current clock cycle.\n\nThe Mux controlled by tick reads mtime_after_write and determines the next value of mtime, preserving both the write and increment in the same cycle."
+  }
+ ],
+ "answered_at": "2026-11-30T18:18:40+0800"
+}
