@@ -1,0 +1,31 @@
+{
+ "schema": 2,
+ "student": "Q36141066",
+ "email": "a0988854412@gmail.com",
+ "head": "4590b2f1a734c35508f3f49247b7f9b5a1805813",
+ "base": "67d2ac68d6e71137d51ae320333ae2eb5517998a",
+ "upstream": "cac8a96ce4a35c8754f85b6d3858fe428bfb78c3",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala"
+ ],
+ "change_sha256": "f6ce13165cd6d834e297d40d4ec102ffbe28dc3290dba08b4ec8d36347601a42",
+ "questions": [
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+   "line": 105,
+   "exercise": "1.6",
+   "quote": "  io.dmem.req.valid := io.enable && io.access",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "It determines whether a valid memory request should be sent for a load or store instruction. \nIts value matters in the current cycle.\nThe req.fire signal uses it together with req.ready to determine whether the memory accepts the request."
+  },
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+   "line": 104,
+   "exercise": "1.6",
+   "quote": "  io.access         := (io.load || io.store) && !io.misaligned",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "For an aligned load instruction, io.load is true and io.misaligned is false, so io.access is true. \nIf io.access incorrectly becomes flase, the lw program may fail because the memory request is not issued and the loaded value is incorrect."
+  }
+ ],
+ "answered_at": "2026-12-09T13:49:24+0800"
+}
