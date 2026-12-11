@@ -1,0 +1,35 @@
+{
+ "schema": 2,
+ "student": "Q36141066",
+ "email": "a0988854412@gmail.com",
+ "head": "1e4434ca82f70db784f7cdd3d61f4435653a45a6",
+ "base": "4590b2f1a734c35508f3f49247b7f9b5a1805813",
+ "upstream": "cac8a96ce4a35c8754f85b6d3858fe428bfb78c3",
+ "files": [
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteChecker.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteMaster.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteSlave.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+  "5-soc/src/main/scala/mycpu/soc/Vga.scala"
+ ],
+ "change_sha256": "0a1d9702fddc746b6d4e28422ed800f977a4abff30332139b1d384bb92ad530d",
+ "questions": [
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Axi4LiteChecker.scala",
+   "line": 87,
+   "exercise": "5.5",
+   "quote": "  val datas_next = datas + io.axi.w.fire - (b_fire && datas =/= 0.U)",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "b_fire represents a completed B handshake. Using BVALID alone would decrement the data counter before the response is accepted, causing a false assertion under backpressure."
+  },
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+   "line": 130,
+   "exercise": "5.3",
+   "quote": "  val selectedBValid = Mux1H(w_sel, io.slaves.map(_.b.valid))",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "Mux1H uses the stored one-hot selection w_sel to select BVALID from the slave handling the outstanding write.\nIt is used by io.master.b.valid to retun the write response to the master."
+  }
+ ],
+ "answered_at": "2026-12-11T13:10:30+0800"
+}
